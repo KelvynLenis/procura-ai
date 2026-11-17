@@ -102,11 +102,11 @@ export function Header({ isAdmin }: HeaderProps) {
     },
     {
       name: "perfil",
-      value: "Editar perfil",
+      value: "Perfil",
     },
     {
       name: "perfil-admin",
-      value: "Editar perfil",
+      value: "Perfil",
     },
     {
       name: "contatos-de-confianca",
