@@ -18,6 +18,8 @@ import {
 import { ConctactForm } from "./Forms/ConctactForm";
 import Button from "./Button";
 import { useStatus } from "@/hooks/useStatus";
+import Image from "next/image";
+import footerLightMobile from "../assets/images/footer-light-mobile.png";
 
 export function ContactsComponent() {
   const [contacts, setContacts] = useState<Contact[]>([]);
@@ -46,8 +48,10 @@ export function ContactsComponent() {
           <div className="hidden md:flex md:flex-col">
             <ContactsTable contacts={contacts} setContacts={setContacts} />
           </div>
-          <div className="flex md:hidden">
-            <ContactsList contacts={contacts} setContacts={setContacts} />
+          <div className="flex flex-col md:hidden">
+            <div className="px-2">
+              <ContactsList contacts={contacts} setContacts={setContacts} />
+            </div>
           </div>
           <div className="flex w-full flex-col justify-between md:flex-row">
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -89,6 +93,11 @@ export function ContactsComponent() {
               contatos.`}
             </span>
           </div>
+          <Image
+            src={footerLightMobile}
+            alt="brasão do governo da paraíba"
+            className="mt-[6.5rem] w-full md:hidden"
+          />
         </>
       )}
     </>

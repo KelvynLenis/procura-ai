@@ -57,6 +57,7 @@ import { useRouter } from "next/navigation";
 import { useStatus } from "@/hooks/useStatus";
 import { ConfirmationDialog } from "../ConfirmationDialog";
 import { DeleteAccount } from "../DeleteAccount";
+import footerLightMobile from "../../assets/images/footer-light-mobile.png";
 
 const formSchema = z
   .object({
@@ -899,6 +900,11 @@ export function EditProfileForm() {
             </button>
           </div>
         </div>
+        <Image
+          src={footerLightMobile}
+          alt="brasão do governo da paraíba"
+          className="mt-[3.5rem] w-full"
+        />
       </div>
     </>
   );

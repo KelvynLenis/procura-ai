@@ -20,7 +20,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <AppSidebar />
             </SidebarProvider>
 
-            <div className="flex w-full flex-col items-center justify-center px-2 lg:px-0">
+            <div className="flex w-full flex-col items-center justify-center px-0 lg:px-0">
               <Header />
               {/* <CompleteLogin /> */}
               {children}
