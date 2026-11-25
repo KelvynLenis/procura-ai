@@ -68,6 +68,7 @@ export default {
       spacing: {
         "18": "68.2px",
         "19": "72px",
+        "38": "150px",
       },
       backgroundImage: {
         faq: "url('../assets/images/faq-bg.png')",

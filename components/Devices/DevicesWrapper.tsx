@@ -132,7 +132,7 @@ export function DevicesWrapper({
         </Button>
       </div>
 
-      <div className="gap-2 md:hidden">
+      <div className="flex h-[calc(100svh-theme(spacing.40))] flex-col justify-between gap-2 md:hidden">
         <div className="px-1">
           <DevicesList
             devices={devices}
@@ -149,7 +149,7 @@ export function DevicesWrapper({
         <Image
           src={footerLightMobile}
           alt="brasão do governo da paraíba"
-          className="mb-18 mt-10 w-full"
+          className="w-full"
         />
       </div>
 

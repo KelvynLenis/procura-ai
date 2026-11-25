@@ -512,7 +512,7 @@ export function EditProfileForm() {
       </div>
 
       {/* Layout Mobile - com abas */}
-      <div className="block md:hidden">
+      <div className="flex flex-col justify-between md:hidden">
         <div className="flex flex-col gap-6">
           {/* Header com avatar e informações básicas */}
           <div className="flex w-full flex-col items-center justify-center pb-4 pt-6">
@@ -903,7 +903,7 @@ export function EditProfileForm() {
         <Image
           src={footerLightMobile}
           alt="brasão do governo da paraíba"
-          className="mt-[3.5rem] w-full"
+          className={`w-full ${expandedSection ? "mb-16" : "mt-[3.5rem]"}`}
         />
       </div>
     </>
