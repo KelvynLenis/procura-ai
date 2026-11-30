@@ -53,7 +53,7 @@ export function ContactsComponent() {
               <ContactsList contacts={contacts} setContacts={setContacts} />
             </div>
           </div>
-          <div className="flex h-[calc(65svh-theme(spacing.38))] w-full flex-col items-center justify-end gap-2 p-1 md:flex-row">
+          <div className="flex w-full flex-1 flex-col items-center gap-2 p-1 md:flex-row md:justify-end">
             <span
               className={cn(
                 "mt-3 flex self-end font-medium text-gray-500 md:hidden md:self-start",

@@ -4,7 +4,7 @@ export default async function AddDevice() {
   return (
     <>
       <ProtectedRoute>
-        <div className="w-full flex flex-col items-center justify-center py-3 lg:pr-20 lg:py-5">
+        <div className="flex h-screen w-full flex-col items-center justify-center py-3 lg:py-5 lg:pr-20">
           <DeviceForm />
         </div>
       </ProtectedRoute>
