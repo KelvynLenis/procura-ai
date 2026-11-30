@@ -461,7 +461,9 @@ export function DeviceForm({
                         pattern={REGEXP_ONLY_DIGITS}
                         pasteTransformer={sanitizeImei}
                         value={field.value}
-                        onChange={(value) => field.onChange(sanitizeImei(value))}
+                        onChange={(value) =>
+                          field.onChange(sanitizeImei(value))
+                        }
                         onBlur={field.onBlur}
                         name={field.name}
                         ref={field.ref}
@@ -857,7 +859,11 @@ export function DeviceForm({
                           maxLength={15}
                           className="h-12 rounded-lg border-gray-200 bg-gray-50 text-center font-mono text-base tracking-wider placeholder:text-gray-400"
                           onKeyDown={(e) => {
-                            if (isImeiControlKey(e.key) || e.ctrlKey || e.metaKey) {
+                            if (
+                              isImeiControlKey(e.key) ||
+                              e.ctrlKey ||
+                              e.metaKey
+                            ) {
                               return;
                             }
                             if (!/^\d$/.test(e.key)) {
@@ -870,7 +876,9 @@ export function DeviceForm({
                           onPaste={(e) => {
                             e.preventDefault();
                             field.onChange(
-                              sanitizeImei(e.clipboardData.getData("text/plain")),
+                              sanitizeImei(
+                                e.clipboardData.getData("text/plain"),
+                              ),
                             );
                           }}
                         />

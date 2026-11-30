@@ -24,7 +24,7 @@ export function Footer({
       <footer
         className={cn(
           "relative bottom-0 z-[20] hidden w-full items-center justify-start md:mt-0 lg:flex",
-          light ? "bg-white" : "bg-primary py-4",
+          light ? "bg-white" : "bg-primary py-2.5",
         )}
       >
         <div
