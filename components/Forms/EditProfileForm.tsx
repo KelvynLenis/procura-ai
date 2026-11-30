@@ -57,6 +57,7 @@ import { useRouter } from "next/navigation";
 import { useStatus } from "@/hooks/useStatus";
 import { ConfirmationDialog } from "../ConfirmationDialog";
 import { DeleteAccount } from "../DeleteAccount";
+import footerLightMobile from "../../assets/images/footer-light-mobile.png";
 
 const formSchema = z
   .object({
@@ -511,7 +512,7 @@ export function EditProfileForm() {
       </div>
 
       {/* Layout Mobile - com abas */}
-      <div className="block md:hidden">
+      <div className="flex flex-1 flex-col justify-between overflow-y-scroll md:hidden">
         <div className="flex flex-col gap-6">
           {/* Header com avatar e informações básicas */}
           <div className="flex w-full flex-col items-center justify-center pb-4 pt-6">
@@ -898,6 +899,13 @@ export function EditProfileForm() {
               <span className="text-base font-medium">Sair da conta</span>
             </button>
           </div>
+        </div>
+        <div>
+          <Image
+            src={footerLightMobile}
+            alt="brasão do governo da paraíba"
+            className={`w-full ${expandedSection ? "mb-0" : "mt-[0.5rem]"}`}
+          />
         </div>
       </div>
     </>

@@ -18,6 +18,8 @@ import {
 import { ConctactForm } from "./Forms/ConctactForm";
 import Button from "./Button";
 import { useStatus } from "@/hooks/useStatus";
+import Image from "next/image";
+import footerLightMobile from "../assets/images/footer-light-mobile.png";
 
 export function ContactsComponent() {
   const [contacts, setContacts] = useState<Contact[]>([]);
@@ -46,12 +48,27 @@ export function ContactsComponent() {
           <div className="hidden md:flex md:flex-col">
             <ContactsTable contacts={contacts} setContacts={setContacts} />
           </div>
-          <div className="flex md:hidden">
-            <ContactsList contacts={contacts} setContacts={setContacts} />
+          <div className="flex flex-col md:hidden">
+            <div className="px-2">
+              <ContactsList contacts={contacts} setContacts={setContacts} />
+            </div>
           </div>
-          <div className="flex w-full flex-col justify-between md:flex-row">
+          <div className="flex w-full flex-1 flex-col items-center gap-2 p-1 md:flex-row md:justify-end">
+            <span
+              className={cn(
+                "mt-3 flex self-end font-medium text-gray-500 md:hidden md:self-start",
+                contacts.length >= 3 && "text-red-500",
+              )}
+            >
+              {userStatus !== "Ativo"
+                ? "Não é possível cadastrar contatos na versão limitada."
+                : contacts.length >= 3
+                  ? "Você atingiu o limite máximo de contatos cadastrados."
+                  : `Você cadastrou ${contacts.length} contatos. Limite máximo de 3
+              contatos.`}
+            </span>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-              <DialogTrigger className="w-fit">
+              <DialogTrigger className="w-fit self-end md:self-start">
                 <Button
                   type="button"
                   variant={userStatus === "Ativo" ? "blue" : "disabled"}
@@ -75,20 +92,20 @@ export function ContactsComponent() {
                 />
               </DialogContent>
             </Dialog>
-            <span
-              className={cn(
-                "mt-3 flex self-end font-medium",
-                contacts.length >= 3 && "text-red-500",
-              )}
-            >
-              {userStatus !== "Ativo"
-                ? "Não é possível cadastrar contatos na versão limitada."
-                : contacts.length >= 3
-                  ? "Você atingiu o limite máximo de contatos cadastrados."
-                  : `Você cadastrou ${contacts.length} contatos. Limite máximo de 3
-              contatos.`}
-            </span>
+
+            <div className="mt-3 rounded-md bg-white p-3 md:hidden">
+              <span className="text-procura-ai-dark-blue">
+                Os contatos de confiança são notificados sobre cada etapa da
+                recuperação dos seus dispositivos, assim você consegue se manter
+                informado com mais facilidade.
+              </span>
+            </div>
           </div>
+          <Image
+            src={footerLightMobile}
+            alt="brasão do governo da paraíba"
+            className="mt-[0.5rem] w-full self-end md:hidden"
+          />
         </>
       )}
     </>

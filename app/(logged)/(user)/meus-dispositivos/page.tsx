@@ -14,7 +14,7 @@ export default async function MyDevicesPage({
 
   return (
     <ProtectedRoute>
-      <div className="w-full h-full flex flex-col justify-center py-3 lg:py-10 lg:pr-4 md:-ml-4 md:mr-1">
+      <div className="flex h-full w-full flex-col justify-center py-3 md:-ml-4 md:mr-1 lg:py-10 lg:pr-4">
         <DevicesWrapper deviceNotificationId={id} />
       </div>
     </ProtectedRoute>

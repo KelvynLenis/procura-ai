@@ -14,7 +14,10 @@ import {
   type DevicesChangedDetail,
 } from "@/lib/device-events";
 
+import footerLightMobile from "../../assets/images/footer-light-mobile.png";
+
 import { ConfirmationDialog } from "../ConfirmationDialog";
+import Image from "next/image";
 
 export function DevicesWrapper({
   deviceNotificationId,
@@ -129,16 +132,24 @@ export function DevicesWrapper({
         </Button>
       </div>
 
-      <div className="md:hidden">
-        <DevicesList
-          devices={devices}
-          setDevices={setDevices}
-          page={page}
-          limit={limit}
-          isLoading={isLoading}
-          setIsLoading={setIsLoading}
-          deviceNotificationId={deviceNotificationId}
-          setIsRedirectModalOpen={setIsRedirectModalOpen}
+      <div className="flex h-[calc(100svh-theme(spacing.40))] flex-col justify-between gap-2 md:hidden">
+        <div className="px-1">
+          <DevicesList
+            devices={devices}
+            setDevices={setDevices}
+            page={page}
+            limit={limit}
+            isLoading={isLoading}
+            setIsLoading={setIsLoading}
+            deviceNotificationId={deviceNotificationId}
+            setIsRedirectModalOpen={setIsRedirectModalOpen}
+          />
+        </div>
+
+        <Image
+          src={footerLightMobile}
+          alt="brasão do governo da paraíba"
+          className="w-full"
         />
       </div>
 
