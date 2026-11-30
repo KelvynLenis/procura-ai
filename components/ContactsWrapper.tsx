@@ -53,9 +53,22 @@ export function ContactsComponent() {
               <ContactsList contacts={contacts} setContacts={setContacts} />
             </div>
           </div>
-          <div className="flex w-full flex-col justify-between md:flex-row">
+          <div className="flex h-[calc(65svh-theme(spacing.38))] w-full flex-col p-1 md:flex-row">
+            <span
+              className={cn(
+                "mt-3 flex self-end font-medium text-gray-500",
+                contacts.length >= 3 && "text-red-500",
+              )}
+            >
+              {userStatus !== "Ativo"
+                ? "Não é possível cadastrar contatos na versão limitada."
+                : contacts.length >= 3
+                  ? "Você atingiu o limite máximo de contatos cadastrados."
+                  : `Você cadastrou ${contacts.length} contatos. Limite máximo de 3
+              contatos.`}
+            </span>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-              <DialogTrigger className="w-fit">
+              <DialogTrigger className="w-fit self-end">
                 <Button
                   type="button"
                   variant={userStatus === "Ativo" ? "blue" : "disabled"}
@@ -79,24 +92,19 @@ export function ContactsComponent() {
                 />
               </DialogContent>
             </Dialog>
-            <span
-              className={cn(
-                "mt-3 flex self-end font-medium",
-                contacts.length >= 3 && "text-red-500",
-              )}
-            >
-              {userStatus !== "Ativo"
-                ? "Não é possível cadastrar contatos na versão limitada."
-                : contacts.length >= 3
-                  ? "Você atingiu o limite máximo de contatos cadastrados."
-                  : `Você cadastrou ${contacts.length} contatos. Limite máximo de 3
-              contatos.`}
-            </span>
+
+            <div className="mt-3 rounded-md bg-white p-3">
+              <span className="text-procura-ai-dark-blue">
+                Os contatos de confiança são notificados sobre cada etapa da
+                recuperação dos seus dispositivos, assim você consegue se manter
+                informado com mais facilidade.
+              </span>
+            </div>
           </div>
           <Image
             src={footerLightMobile}
             alt="brasão do governo da paraíba"
-            className="mt-[6.5rem] w-full md:hidden"
+            className="mt-[0.5rem] w-full self-end md:hidden"
           />
         </>
       )}

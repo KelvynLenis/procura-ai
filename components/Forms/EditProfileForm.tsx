@@ -903,7 +903,7 @@ export function EditProfileForm() {
         <Image
           src={footerLightMobile}
           alt="brasão do governo da paraíba"
-          className={`w-full ${expandedSection ? "mb-16" : "mt-[3.5rem]"}`}
+          className={`w-full ${expandedSection ? "mb-16" : "mt-[6.5rem]"}`}
         />
       </div>
     </>
