@@ -53,10 +53,10 @@ export function ContactsComponent() {
               <ContactsList contacts={contacts} setContacts={setContacts} />
             </div>
           </div>
-          <div className="flex h-[calc(65svh-theme(spacing.38))] w-full flex-col p-1 md:flex-row">
+          <div className="flex h-[calc(65svh-theme(spacing.38))] w-full flex-col items-center justify-end gap-2 p-1 md:flex-row">
             <span
               className={cn(
-                "mt-3 flex self-end font-medium text-gray-500",
+                "mt-3 flex self-end font-medium text-gray-500 md:hidden md:self-start",
                 contacts.length >= 3 && "text-red-500",
               )}
             >
@@ -68,7 +68,7 @@ export function ContactsComponent() {
               contatos.`}
             </span>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-              <DialogTrigger className="w-fit self-end">
+              <DialogTrigger className="w-fit self-end md:self-start">
                 <Button
                   type="button"
                   variant={userStatus === "Ativo" ? "blue" : "disabled"}
@@ -93,7 +93,7 @@ export function ContactsComponent() {
               </DialogContent>
             </Dialog>
 
-            <div className="mt-3 rounded-md bg-white p-3">
+            <div className="mt-3 rounded-md bg-white p-3 md:hidden">
               <span className="text-procura-ai-dark-blue">
                 Os contatos de confiança são notificados sobre cada etapa da
                 recuperação dos seus dispositivos, assim você consegue se manter
